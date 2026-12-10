@@ -7,27 +7,32 @@
 
    Fields
      date    "YYYY-MM" or "YYYY"
-     kind    "group" | "funding" | "paper" | "prize" | "talk" | "people"
+     kind    what the news is about; each kind has its own icon (news
+             items never show pictures):
+               "paper"      a paper or preprint
+               "hire"       someone joins the group
+               "group"      group life: moving, recruiting, events
+               "funding"    a grant or fellowship for the group
+               "university" news about JGU or its alliances
+               "prize"      a prize or award
+               "talk"       a talk or lecture
+               "people"     a step in someone's career
      title   one sentence, shown in bold-ish text
      text    optional extra sentence (shown on the News page only)
      link    optional URL (internal page or external)
-     image   optional path, e.g. "assets/img/news/2026-group.jpg"
-             (square: a photo cropped to ≥ 300×300, or a square SVG
-             drawing). Without it an icon is shown.
    ===================================================================== */
 window.NEWS = [
   { date: "2026-11", kind: "paper",
     title: "Our first paper from Mainz: a minimal chemical oscillator that respects thermodynamics, in J. Chem. Phys.",
     text: "With Benedikt Remlein, Luca Monari, Beatrice Bartolomei, Giulio Ragazzon and Massimiliano Esposito. Three species fed by two chemostats are enough for sustained oscillations, and the onset of oscillations leaves a kink in thermodynamic quantities such as the work needed to keep the system running. Part of the 2026 JCP Emerging Investigators Special Collection.",
-    link: "https://doi.org/10.1063/5.0357883",
-    image: "assets/img/news/2026-11-oscillator.svg" },
+    link: "https://doi.org/10.1063/5.0357883" },
 
   { date: "2026-10", kind: "group",
     title: "From November 2026 we are at JGU Mainz, and we are recruiting.",
     text: "On 1 November Emanuele joins the Department of Chemistry at Johannes Gutenberg University Mainz as tenure-track professor and Wübben Foundation Professor for Theoretical Chemistry of Macromolecular and Supramolecular Systems. PhD and postdoc positions are open.",
     link: "opportunities.html" },
 
-  { date: "2026-10", kind: "funding",
+  { date: "2026-10", kind: "university",
     title: "JGU Mainz and its Rhine-Main partners are selected as a University Excellence Consortium in Germany’s Excellence Strategy.",
     text: "With Goethe University Frankfurt and TU Darmstadt, JGU forms the Rhine-Main Universities (RMU), the first cross-border alliance in the Excellence Strategy, funded from 2027 to 2033.",
     link: "https://www.rhein-main-universitaeten.de/en/news/rhine-main-universities-successful-in-the-excellence-strategy" },
@@ -85,8 +90,7 @@ window.NEWS = [
 
   { date: "2023", kind: "prize",
     title: "Two best-thesis awards across all disciplines: the FNR Award for Outstanding PhD Thesis (Luxembourg) and the Rolf Tarrach Award (University of Luxembourg).",
-    link: "https://www.uni.lu/en/news/rolf-tarrach-prize-2023-for-physicist-dr-emanuele-penocchio/",
-    image: "assets/img/emanuele-award.jpg" },
+    link: "https://www.uni.lu/en/news/rolf-tarrach-prize-2023-for-physicist-dr-emanuele-penocchio/" },
 
   { date: "2023", kind: "prize",
     title: "The “Molecular Ratcheteers” collaboration, including Emanuele, wins the RSC Perkin Prize in Physical Organic Chemistry.",

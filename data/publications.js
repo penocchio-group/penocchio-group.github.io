@@ -25,7 +25,10 @@
                page); every published paper from 2019 on has one, preprints
                none. A graphical abstract or a figure of the paper (JPG,
                longest side 480 px), or our own drawing (SVG, 160 × 120,
-               site colours).
+               site colours). Without a picture the page shows a lettered
+               tile instead: the server name for preprints (journal "arXiv"
+               or "ChemRxiv"), the journal name for older papers.
+               On the home page pictures are grey until hovered.
      imageAlt  short description of the picture
      imageCredit  for pictures from the paper: "Graphical abstract, <journal year>"
                or "Fig. 1b, <journal year>" (shown on hover)

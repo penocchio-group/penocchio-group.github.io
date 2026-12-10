@@ -124,13 +124,15 @@
   }
   var ICONS = {
     group: '<path d="M8 30c0-6 4-10 9-10s9 4 9 10"/><circle cx="17" cy="12" r="5"/><path d="M27 20c4 .5 7 4 7 9"/><path d="M25 7.5a5 5 0 0 1 0 9"/>',
-    funding: '<path d="M21 5l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>',
+    funding: '<circle cx="20" cy="20" r="14"/><path d="M25.5 14.5a7.5 7.5 0 1 0 0 11"/><path d="M12.5 18.2h9M12.5 21.8h9"/>',
+    university: '<path d="M6 15L20 7l14 8z"/><path d="M11 18v12M17 18v12M23 18v12M29 18v12"/><path d="M8 33h24"/>',
+    hire: '<circle cx="17" cy="13" r="6"/><path d="M6 34c1-7 5-11 11-11 3 0 5.5 1 7.3 2.8"/><path d="M30 24v10M25 29h10"/>',
     paper: '<path d="M11 5h13l6 6v20H11z"/><path d="M24 5v6h6"/><path d="M15 17h11M15 21h11M15 25h7"/>',
     prize: '<circle cx="20" cy="15" r="8"/><path d="M15 22l-3 11 8-4 8 4-3-11"/><path d="M17 15l2 2 4-4"/>',
     talk: '<rect x="15" y="4" width="10" height="17" rx="5"/><path d="M10 17a10 10 0 0 0 20 0"/><path d="M20 27v7M14 34h12"/>',
     people: '<circle cx="20" cy="13" r="6"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11"/>'
   };
-  var KIND_LABEL = { group: 'Group', funding: 'Funding', paper: 'Paper', prize: 'Prize', talk: 'Talk', people: 'People' };
+  var KIND_LABEL = { group: 'Group', funding: 'Funding', university: 'University', hire: 'New member', paper: 'Paper', prize: 'Prize', talk: 'Talk', people: 'People' };
   function icon(kind) {
     return '<span class="nicon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[kind] || ICONS.paper) + '</svg></span>';
   }
@@ -140,8 +142,8 @@
   function newsRow(n, withText) {
     var tag = n.link ? 'a' : 'div';
     var attrs = n.link ? ' href="' + esc(n.link) + '"' + (isExternal(n.link) ? ' target="_blank" rel="noopener"' : '') : '';
-    var media = n.image ? '<img src="' + esc(n.image) + '" alt="" loading="lazy" width="80" height="80">' : icon(n.kind);
-    return '<' + tag + ' class="newsrow"' + attrs + '>' + media +
+    // news always shows an icon for its kind, never a picture (Dec 2026)
+    return '<' + tag + ' class="newsrow"' + attrs + '>' + icon(n.kind) +
       '<div><span class="k">' + esc(KIND_LABEL[n.kind] || n.kind) + '</span>' +
       '<span class="txt">' + esc(n.title) + (n.link && isExternal(n.link) ? ' <span aria-hidden="true">↗</span>' : '') + '</span>' +
       (withText && n.text ? '<span class="sub">' + esc(n.text) + '</span>' : '') +
@@ -202,21 +204,35 @@
     return esc(a).replace(/E\. Penocchio(\*?)/g, '<b>E. Penocchio$1</b>');
   }
   function pubLink(p) { return p.doi ? 'https://doi.org/' + p.doi : (p.url || ''); }
+  // preprint servers get a lettered tile in place of a picture
+  var SERVERS = { arxiv: 'arXiv', chemrxiv: 'ChemRxiv', biorxiv: 'bioRxiv', medrxiv: 'medRxiv' };
+  function pubPicture(p, link) {
+    var inner, cls = 'pub-img';
+    if (p.image) {
+      inner = '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || '') + '"' +
+        (p.imageCredit ? ' title="' + esc(p.imageCredit) + '"' : '') + ' width="160" height="120" loading="lazy" decoding="async">';
+    } else {
+      // placeholder: preprint server name, or the journal name for papers without a picture
+      var server = SERVERS[String(p.journal || '').toLowerCase()];
+      cls += ' pub-ph' + (server ? ' pub-ph-server' : '');
+      inner = server ? '<b>' + esc(server) + '</b><small>Preprint</small>' : '<b>' + esc(p.journal) + '</b>';
+    }
+    // the picture repeats the title link, so it is hidden from keyboard and screen readers
+    return link ? '<a class="' + cls + '" href="' + esc(link) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' + inner + '</a>'
+      : '<span class="' + cls + '" aria-hidden="true">' + inner + '</span>';
+  }
   function pubRow(p, opts) {
+    opts = opts || {};
     var link = pubLink(p);
     var title = link ? '<a class="t" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : '<span class="t">' + esc(p.title) + '</span>';
-    var badge = p.type === 'preprint' ? ((opts && opts.numCol) ? '' : '<span class="badge">Preprint</span>') : p.type === 'review' ? '<span class="badge">Tutorial review</span>' : p.type === 'notes' ? '<span class="badge">Lecture notes</span>' : p.type === 'history' ? '<span class="badge">In Italian</span>' : '';
+    var badge = p.type === 'preprint' ? (opts.numCol ? '' : '<span class="badge">Preprint</span>') : p.type === 'review' ? '<span class="badge">Tutorial review</span>' : p.type === 'notes' ? '<span class="badge">Lecture notes</span>' : p.type === 'history' ? '<span class="badge">In Italian</span>' : '';
     var meta = authorsHtml(p.authors) + ' · <em>' + esc(p.journal) + '</em>' + (p.details ? ' ' + esc(p.details) : '');
-    var right = link ? '<a class="doi" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="Open paper: ' + esc(p.title) + '">' + (p.doi ? 'DOI ↗' : 'Link ↗') + '</a>' : '<span></span>';
-    var yearCell = (opts && opts.noYear) ? '' : '<span class="y">' + p.year + '</span>';
-    if (opts && opts.numCol) yearCell = '<span class="num">' + (p.num ? p.num : '') + '</span>' + yearCell;
-    var body = title + badge + '<div class="m">' + meta + '</div>' +
-      (p.note && !(opts && opts.compact) ? '<div class="note">' + esc(p.note) + '</div>' : '');
-    if (p.image) {
-      body = '<div class="pub-fig"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || '') + '"' +
-        (p.imageCredit ? ' title="' + esc(p.imageCredit) + '"' : '') + ' width="160" height="120" loading="lazy" decoding="async"><div>' + body + '</div></div>';
-    }
-    return '<li>' + yearCell + '<div>' + body + '</div>' + right + '</li>';
+    // the compact list (home page) has no DOI column: the title is the link
+    var right = opts.compact ? '' : link ? '<a class="doi" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="Open paper: ' + esc(p.title) + '">' + (p.doi ? 'DOI ↗' : 'Link ↗') + '</a>' : '<span class="doi"></span>';
+    var lead = opts.numCol ? '<span class="num">' + (p.num ? p.num : '') + '</span>' : '<span class="y">' + p.year + '</span>';
+    var body = '<div class="pub-body">' + title + badge + '<div class="m">' + meta + '</div>' +
+      (p.note && !opts.compact ? '<div class="note">' + esc(p.note) + '</div>' : '') + '</div>';
+    return '<li class="pub' + (opts.compact ? ' compact' : '') + '">' + lead + pubPicture(p, link) + body + right + '</li>';
   }
   var featured = document.getElementById('featured-pubs');
   if (featured && window.PUBLICATIONS) {
