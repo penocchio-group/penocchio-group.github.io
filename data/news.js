@@ -24,7 +24,7 @@
 window.NEWS = [
   { date: "2026-12", kind: "paper",
     title: "Two slow molecular motors can speed each other up when linked together, in J. Chem. Phys.",
-    text: "With Geyao Gu, Lyle A. Alvarez, John Strahan, Alex Albaugh and Todd Gingrich. In simulations of rotaxane-based motors, a spring between the two rings helps each one leave its binding site sooner, so the pair can move faster than a single motor, by a factor of three to four at best. This requires offset tracks and a spring that is neither too weak nor too stiff. The rings lose some of their sense of direction, but more fuel can often restore it. Existing motors could be linked in this way without redesigning their fuel chemistry.",
+    text: "With Geyao Gu, Drew Alvarez, John Strahan, Alex Albaugh and Todd Gingrich. In simulations of rotaxane-based motors, a spring between the two rings helps each one leave its binding site sooner, so the pair can move faster than a single motor, by a factor of three to four at best. This requires offset tracks and a spring that is neither too weak nor too stiff. The rings lose some of their sense of direction, but more fuel can often restore it. Existing motors could be linked in this way without redesigning their fuel chemistry.",
     link: "https://doi.org/10.1063/5.0356330" },
 
   { date: "2026-12", kind: "prize",
