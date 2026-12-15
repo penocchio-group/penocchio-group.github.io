@@ -22,6 +22,11 @@
      link    optional URL (internal page or external)
    ===================================================================== */
 window.NEWS = [
+  { date: "2026-12", kind: "paper",
+    title: "Two slow molecular motors can speed each other up when linked together, in J. Chem. Phys.",
+    text: "With Geyao Gu, Lyle A. Alvarez, John Strahan, Alex Albaugh and Todd Gingrich. In simulations of rotaxane-based motors, a spring between the two rings helps each one leave its binding site sooner, so the pair can move faster than a single motor, by a factor of three to four at best. This requires offset tracks and a spring that is neither too weak nor too stiff. The rings lose some of their sense of direction, but more fuel can often restore it. Existing motors could be linked in this way without redesigning their fuel chemistry.",
+    link: "https://doi.org/10.1063/5.0356330" },
+
   { date: "2026-12", kind: "prize",
     title: "Mentor, collaborator, mentee: the 2026 Feynman Prizes honour three people close to Emanuele.",
     text: "The Foresight Institute’s Theory Prize goes to Massimiliano Esposito, Emanuele’s PhD mentor, for thermodynamics that reveals the energy use and efficiency of molecular machines. The Experiment Prize goes to David Leigh, a long-time collaborator, whose group builds synthetic molecular machines powered by chemical fuels. Luca Monari, whose Master’s project Emanuele supervised, receives the Distinguished Student Award for pyFuRNAce, open-source software for designing RNA origami; Emanuele received the same award in 2022. Congratulations to all three!",

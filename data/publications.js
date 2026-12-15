@@ -44,6 +44,14 @@ window.PUB_TOPICS = {
 
 window.PUBLICATIONS = [
   { year: 2026, type: "article",
+    authors: "G. Gu, L. A. Alvarez, J. Strahan, A. Albaugh, E. Penocchio*, T. R. Gingrich",
+    title: "It takes two to make a thing go right: boosting current in coupled motors",
+    journal: "J. Chem. Phys.", details: "165, 234102",
+    doi: "10.1063/5.0356330",
+    image: "assets/img/papers/2026-coupled-motors.svg", imageAlt: "Two motors on parallel, offset tracks: their rings are linked by a spring and move in the same direction",
+    topics: ["machines", "simulation"] },
+
+  { year: 2026, type: "article",
     authors: "B. Remlein, L. Monari, B. Bartolomei, G. Ragazzon, M. Esposito, E. Penocchio*",
     title: "A minimal thermodynamically consistent chemical oscillator",
     journal: "J. Chem. Phys.", details: "165, 184102",
@@ -74,13 +82,6 @@ window.PUBLICATIONS = [
     doi: "10.1021/jacs.6c11418",
     image: "assets/img/papers/2026-vesicle-transport.jpg", imageAlt: "Graphical abstract: fuelled pumping of a cargo into vesicles builds a proton gradient, which then drives a sodium gradient", imageCredit: "Graphical abstract, J. Am. Chem. Soc. 2026 (CC BY 4.0)",
     topics: ["machines", "catalysis"] },
-
-  { year: 2026, type: "preprint",
-    authors: "G. Gu, D. Alvarez, J. Strahan, A. Albaugh, E. Penocchio, T. R. Gingrich",
-    title: "It takes two to make a thing go right: boosting current in coupled motors",
-    journal: "arXiv", details: "2601.09907",
-    url: "https://arxiv.org/abs/2601.09907",
-    topics: ["machines", "simulation"] },
 
   { year: 2025, type: "article",
     authors: "F. Avanzini, M. Esposito, E. Penocchio",
