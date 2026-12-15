@@ -22,6 +22,11 @@
      link    optional URL (internal page or external)
    ===================================================================== */
 window.NEWS = [
+  { date: "2026-12", kind: "prize",
+    title: "Mentor, collaborator, mentee: the 2026 Feynman Prizes honour three people close to Emanuele.",
+    text: "The Foresight Institute’s Theory Prize goes to Massimiliano Esposito, Emanuele’s PhD mentor, for thermodynamics that reveals the energy use and efficiency of molecular machines. The Experiment Prize goes to David Leigh, a long-time collaborator, whose group builds synthetic molecular machines powered by chemical fuels. Luca Monari, whose Master’s project Emanuele supervised, receives the Distinguished Student Award for pyFuRNAce, open-source software for designing RNA origami; Emanuele received the same award in 2022. Congratulations to all three!",
+    link: "https://foresight.org/prizes/feynman-prizes/" },
+
   { date: "2026-11", kind: "paper",
     title: "Our first paper from Mainz: a minimal chemical oscillator that respects thermodynamics, in J. Chem. Phys.",
     text: "With Benedikt Remlein, Luca Monari, Beatrice Bartolomei, Giulio Ragazzon and Massimiliano Esposito. Three species fed by two chemostats are enough for sustained oscillations, and the onset of oscillations leaves a kink in thermodynamic quantities such as the work needed to keep the system running. Part of the 2026 JCP Emerging Investigators Special Collection.",
