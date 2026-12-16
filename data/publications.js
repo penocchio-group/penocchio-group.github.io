@@ -43,6 +43,13 @@ window.PUB_TOPICS = {
 };
 
 window.PUBLICATIONS = [
+  { year: 2026, type: "preprint",
+    authors: "K. Liang, N. Arbós Labal, E. Penocchio, L. E. Bickerton, S. Gong, P. Roy, G. Ragazzon",
+    title: "Isotopologue-controlled chemotaxis",
+    journal: "ChemRxiv", details: "15013861",
+    doi: "10.26434/chemrxiv.15013861/v1",
+    topics: ["machines", "catalysis"] },
+
   { year: 2026, type: "article",
     authors: "G. Gu, L. A. Alvarez, J. Strahan, A. Albaugh, E. Penocchio*, T. R. Gingrich",
     title: "It takes two to make a thing go right: boosting current in coupled motors",
